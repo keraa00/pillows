@@ -1,70 +1,54 @@
-# Getting Started with Create React App
+# Kerim Pillows
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A frontend-only demo store for hotel-style pillows. There's no backend and no real payments: products, reviews and the bag all live in the browser (the bag persists in `localStorage`).
 
-## Available Scripts
+Built with Vite, React 19, TypeScript, Tailwind CSS 4, React Router, Zustand and Motion.
 
-In the project directory, you can run:
+## Scripts
 
-### `npm start`
+| Command             | What it does                                        |
+| ------------------- | --------------------------------------------------- |
+| `npm run dev`       | Start the dev server                                |
+| `npm run build`     | Typecheck and build to `build/`                     |
+| `npm run preview`   | Serve the production build locally                  |
+| `npm test`          | Run the Vitest suite (pricing, finder, search, bag) |
+| `npm run typecheck` | Run TypeScript only                                 |
+| `npm run lint`      | Run ESLint (including jsx-a11y)                     |
+| `npm run format`    | Format with Prettier                                |
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Requires Node 22.12 or newer.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Before launch
 
-### `npm test`
+- **Contact details:** replace `[YOUR PHONE]` and `[YOUR EMAIL]` in `src/config/site.ts`. The same file holds the promo copy, the "Veteran-owned business" line and the "20,000 five-star reviews" claim (set either to `null` to hide it).
+- **Prices:** Standard prices come from the brief; the Queen and King differences in `src/data/products.ts` are placeholders.
+- **Photos:** every raster image is declared once in `src/assets/images.ts`. Replace a source file in `src/assets/img/` and the build regenerates AVIF and WebP at the right widths. Two products currently share a photo.
+- **Copy:** product details, care notes, the About story and Help answers are written to sound plausible, not checked facts. Review them.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## How it's put together
 
-### `npm run build`
+```
+src/
+  app/          routes, layout, scroll handling, lazy-page preloading
+  components/   ui/ (design-system pieces), layout/, bag/, concierge/, menu/, product/, search/, icons/
+  pages/        one file per route; home/ holds the home sections
+  data/         products, reviews, categories (typed mock data)
+  lib/          pricing, finder, search, menu sorting, formatting (pure, unit-tested)
+  store/        bag (persisted) and UI state (overlays, toasts)
+  styles/       Tailwind theme tokens and base styles
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- **Design tokens** live in `src/styles/index.css` (`@theme`). Components use the generated utilities (`bg-navy`, `text-brass-ink`, `rounded-arch`…), never raw colours.
+- **Multi-buy:** 2+ of the same pillow (sizes count together) saves 5%, 4+ saves 10%, worked out per pillow in integer cents (`src/lib/pricing.ts`).
+- **Finder:** answers map to a pillow in `src/lib/finder.ts`; "down alternative" always wins. Results are shareable: `/finder?p=side&t=warm&f=down`.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Performance notes
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- Images are processed at build time by `vite-imagetools`; only the photo that's the page's largest element loads eagerly.
+- Pages other than home and shop are split into their own chunks. `index.html` carries a small route → chunk map so a deep link downloads its page code in parallel with the main bundle.
+- Motion's layout features (~37 KB gzipped) load after the first paint.
+- Fonts are self-hosted, the two used above the fold are preloaded, and the fallback fonts are metric-matched so the swap doesn't move text.
 
-### `npm run eject`
+## Deploying
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Netlify reads `netlify.toml` (build command, `build/` folder, Node 22). `public/_redirects` sends every path to `index.html` so deep links like `/shop/side` load, and `public/_headers` caches hashed assets for a year.

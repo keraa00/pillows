@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+/*
+ * Metric-matched fallbacks (computed with Capsize). Text set in the fallback
+ * takes the same space as the web font, so the swap doesn't move the layout.
+ */
+@font-face {
+  font-family: "Instrument Serif Fallback";
+  src: local("Times New Roman"), local("TimesNewRomanPSMT");
+  ascent-override: 117.94%;
+  descent-override: 36.93%;
+  line-gap-override: 0%;
+  size-adjust: 83.94%;
+}
+
+@font-face {
+  font-family: "Hanken Grotesk Fallback";
+  src: local("Arial"), local("ArialMT");
+  ascent-override: 99.07%;
+  descent-override: 30.02%;
+  line-gap-override: 0%;
+  size-adjust: 100.94%;
+}
+
+/* Turndown design tokens. Components use these utilities, never raw colors. */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-navy: #1d2b4a;
+  --color-navy-soft: #2a3b60;
+  --color-linen: #fafaf8;
+  --color-stone: #f1efea;
+  --color-brass: #c9ad7e;
+  --color-brass-ink: #8a6a3a;
+  --color-slate: #3d4760;
+  --color-muted: #5b6477;
+  --color-line: #e3e0d8;
+  --color-alert: #9a3b2e;
+  --color-tile-mist: #eef0f4;
+  --color-tile-sand: #ece7dd;
+  --color-tile-sage: #e2e6e3;
+
+  --font-display:
+    "Instrument Serif", "Instrument Serif Fallback", Georgia, serif;
+  --font-sans:
+    "Hanken Grotesk Variable", "Hanken Grotesk Fallback", Arial, sans-serif;
+
+  --text-display: clamp(3.5rem, 7vw, 6.25rem);
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.01em;
+  --text-h2: clamp(3.5rem, 4.4vw, 4rem);
+  --text-h2--line-height: 1;
+  --text-h3: 1.875rem;
+  --text-h3--line-height: 1.15;
+  --text-body: 1.125rem;
+  --text-body--line-height: 1.6;
+  --text-lead: 1.1875rem;
+  --text-lead--line-height: 1.6;
+
+  --radius-card: 16px;
+
+  --ease-hotel: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --default-transition-duration: 250ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --shadow-lift: 0 24px 40px -28px
+    color-mix(in oklab, var(--color-navy) 45%, transparent);
+  --shadow-panel: 0 30px 70px -30px
+    color-mix(in oklab, var(--color-navy) 55%, transparent);
+}
+
+/* The brand's signature shape: the arched top of the concierge panel. */
+@utility rounded-arch {
+  border-radius: 240px 240px 18px 18px;
+}
+
+/* Dark sections. Brass is only used for accents on navy, focus rings included. */
+@utility surface-navy {
+  background-color: var(--color-navy);
+  color: var(--color-linen);
+  --focus-ring: var(--color-brass);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer base {
+  :root {
+    /* brass-ink on light surfaces (brass is only ~2:1 on linen) */
+    --focus-ring: var(--color-brass-ink);
+    --header-h: 7rem;
+  }
+
+  html {
+    background-color: var(--color-linen);
+    color: var(--color-slate);
+    font-family: var(--font-sans);
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+    scrollbar-gutter: stable;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    color: var(--color-navy);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--color-brass);
+    color: var(--color-navy);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
