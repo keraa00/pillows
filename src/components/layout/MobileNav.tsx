@@ -1,6 +1,6 @@
 import { useId } from "react";
 import { NavLink } from "react-router";
-import { isPlaceholder, nav, site } from "../../config/site";
+import { nav, site } from "../../config/site";
 import { cn } from "../../lib/cn";
 import { useUI } from "../../store/ui";
 import Sheet from "../ui/Sheet";
@@ -65,19 +65,26 @@ export default function MobileNav() {
             </NavLink>
           </li>
         </ul>
-        <p className="mt-6 text-base text-muted">
-          {isPlaceholder(site.phone) ? (
-            site.phone
-          ) : (
-            <a href={`tel:${site.phone}`}>{site.phone}</a>
-          )}
-          <br />
-          {isPlaceholder(site.email) ? (
-            site.email
-          ) : (
-            <a href={`mailto:${site.email}`}>{site.email}</a>
-          )}
-        </p>
+        {(site.phone || site.email) && (
+          <p className="mt-6 flex flex-col text-base text-muted">
+            {site.phone && (
+              <a
+                href={`tel:${site.phone}`}
+                className="inline-flex min-h-11 items-center"
+              >
+                {site.phone}
+              </a>
+            )}
+            {site.email && (
+              <a
+                href={`mailto:${site.email}`}
+                className="inline-flex min-h-11 items-center"
+              >
+                {site.email}
+              </a>
+            )}
+          </p>
+        )}
       </nav>
     </Sheet>
   );

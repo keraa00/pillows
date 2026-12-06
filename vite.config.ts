@@ -4,6 +4,20 @@ import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 import { imagetools } from "vite-imagetools";
 
+// The config runs in Node; this is the one Node global it reads.
+declare const process: { env: Record<string, string | undefined> };
+
+// Link previews need absolute URLs. Vercel sets the production domain at build
+// time (your custom domain once you add one); local builds use relative URLs.
+function siteUrl(): Plugin {
+  const domain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  const origin = domain ? `https://${domain}` : "";
+  return {
+    name: "kerim:site-url",
+    transformIndexHtml: (html) => html.replaceAll("__SITE_URL__", origin),
+  };
+}
+
 // Preload the two font files used above the fold, so headings render in
 // Instrument Serif on first paint instead of swapping in later.
 function preloadFonts(patterns: RegExp[]): Plugin {
@@ -100,6 +114,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
     imagetools(),
+    siteUrl(),
     preloadFonts([
       /instrument-serif-latin-400-normal-[\w-]+\.woff2$/,
       /hanken-grotesk-latin-wght-normal-[\w-]+\.woff2$/,
@@ -115,7 +130,7 @@ export default defineConfig({
     }),
   ],
   build: {
-    // Netlify publishes this folder (the CRA default), so keep the name.
+    // vercel.json points Vercel at this folder.
     outDir: "build",
   },
   test: {

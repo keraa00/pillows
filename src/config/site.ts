@@ -1,12 +1,13 @@
 // Brand details and contact information live here, and only here.
-// Replace the bracketed placeholders before launch.
 export const site = {
   name: "Kerim Pillows",
   tagline: "Hotel-quality pillows, matched to how you sleep",
   description:
     "Hotel-quality pillows, matched to how you sleep. Free returns and exchanges, and a 30-night sleep better guarantee.",
-  phone: "[YOUR PHONE]",
-  email: "[YOUR EMAIL]",
+  // Contact details show in the footer, mobile menu and Help page only once
+  // they're set, e.g. phone: "+1 555 0100", email: "hello@example.com".
+  phone: null as string | null,
+  email: null as string | null,
   promo: {
     long: "Buy 2 of the same pillow, save 5%. Buy 4, save 10%.",
     short: "Buy 2, save 5%. Buy 4, save 10%.",
@@ -23,8 +24,3 @@ export const nav = [
   { label: "Journal", to: "/journal" },
   { label: "Help", to: "/help" },
 ] as const;
-
-/** True while a contact detail is still a "[YOUR …]" placeholder. */
-export function isPlaceholder(value: string) {
-  return value.startsWith("[");
-}

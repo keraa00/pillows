@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import Accordion from "../components/ui/Accordion";
 import { ButtonLink } from "../components/ui/Button";
 import Container from "../components/ui/Container";
-import { isPlaceholder, site } from "../config/site";
+import { site } from "../config/site";
 import { usePageMeta } from "../hooks/usePageMeta";
 
 const sections = [
@@ -69,9 +69,7 @@ function Section({
 }
 
 function ContactDetail({ value, href }: { value: string; href: string }) {
-  return isPlaceholder(value) ? (
-    <span className="font-medium text-navy">{value}</span>
-  ) : (
+  return (
     <a
       href={href}
       className="font-medium text-navy underline underline-offset-4"
@@ -121,15 +119,34 @@ export default function HelpPage() {
               Tell us how you sleep, what you’ve tried and what kept you up, and
               we’ll recommend a pillow.
             </p>
-            <p>
-              Call{" "}
-              <ContactDetail value={site.phone} href={`tel:${site.phone}`} /> or
-              write to{" "}
-              <ContactDetail value={site.email} href={`mailto:${site.email}`} />
-              .
-            </p>
+            {(site.phone || site.email) && (
+              <p>
+                {site.phone && (
+                  <>
+                    Call{" "}
+                    <ContactDetail
+                      value={site.phone}
+                      href={`tel:${site.phone}`}
+                    />
+                  </>
+                )}
+                {site.phone && site.email && " or write to "}
+                {!site.phone && "Write to "}
+                {site.email && (
+                  <ContactDetail
+                    value={site.email}
+                    href={`mailto:${site.email}`}
+                  />
+                )}
+                .
+              </p>
+            )}
             <div className="pt-2">
-              <ButtonLink to="/finder">Or ask the pillow concierge</ButtonLink>
+              <ButtonLink to="/finder">
+                {site.phone || site.email
+                  ? "Or ask the pillow concierge"
+                  : "Ask the pillow concierge"}
+              </ButtonLink>
             </div>
           </Section>
 

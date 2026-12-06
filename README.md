@@ -20,7 +20,7 @@ Requires Node 22.12 or newer.
 
 ## Before launch
 
-- **Contact details:** replace `[YOUR PHONE]` and `[YOUR EMAIL]` in `src/config/site.ts`. The same file holds the promo copy, the "Veteran-owned business" line and the "20,000 five-star reviews" claim (set either to `null` to hide it).
+- **Contact details:** `phone` and `email` in `src/config/site.ts` are empty, so they're hidden everywhere. Fill them in and they appear in the footer, the mobile menu and on the Help page. The same file holds the promo copy, the "Veteran-owned business" line and the "20,000 five-star reviews" claim (set either to `null` to hide it).
 - **Prices:** Standard prices come from the brief; the Queen and King differences in `src/data/products.ts` are placeholders.
 - **Photos:** every raster image is declared once in `src/assets/images.ts`. Replace a source file in `src/assets/img/` and the build regenerates AVIF and WebP at the right widths. Two products currently share a photo.
 - **Copy:** product details, care notes, the About story and Help answers are written to sound plausible, not checked facts. Review them.
@@ -51,4 +51,12 @@ src/
 
 ## Deploying
 
-Netlify reads `netlify.toml` (build command, `build/` folder, Node 22). `public/_redirects` sends every path to `index.html` so deep links like `/shop/side` load, and `public/_headers` caches hashed assets for a year.
+The site is hosted on Vercel, and every push to `main` deploys it. `vercel.json` sets everything, so the dashboard needs no build settings:
+
+- Build with `npm run build` and publish the `build/` folder.
+- Send every path that isn't a file to `index.html`, so deep links like `/shop/side` load.
+- Cache hashed files in `/assets/` for a year.
+
+Vercel picks the Node version from `engines` in `package.json` (22.12 or newer).
+
+The link-preview tags in `index.html` (`og:url`, `og:image`) need the full site address. The build fills it in from Vercel's `VERCEL_PROJECT_PRODUCTION_URL`, so a custom domain is used automatically once you add one.

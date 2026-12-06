@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { isPlaceholder, site } from "../../config/site";
+import { site } from "../../config/site";
 import Container from "../ui/Container";
 import Wordmark from "../ui/Wordmark";
 import NewsletterForm from "./NewsletterForm";
@@ -36,9 +36,7 @@ const columns = [
 ];
 
 function Contact({ value, href }: { value: string; href: string }) {
-  return isPlaceholder(value) ? (
-    <span>{value}</span>
-  ) : (
+  return (
     <a href={href} className="underline underline-offset-4 hover:text-linen">
       {value}
     </a>
@@ -94,10 +92,16 @@ export default function Footer() {
       <div className="border-t border-linen/15">
         <Container className="flex flex-col gap-4 py-8 text-base text-linen/75 md:flex-row md:items-center md:justify-between">
           <Wordmark tone="linen" />
-          <p className="flex flex-col gap-1 sm:flex-row sm:gap-6">
-            <Contact value={site.phone} href={`tel:${site.phone}`} />
-            <Contact value={site.email} href={`mailto:${site.email}`} />
-          </p>
+          {(site.phone || site.email) && (
+            <p className="flex flex-col gap-1 sm:flex-row sm:gap-6">
+              {site.phone && (
+                <Contact value={site.phone} href={`tel:${site.phone}`} />
+              )}
+              {site.email && (
+                <Contact value={site.email} href={`mailto:${site.email}`} />
+              )}
+            </p>
+          )}
           <p>
             © {new Date().getFullYear()} {site.name}. A demo store: no real
             orders are taken.
