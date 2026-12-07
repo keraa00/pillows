@@ -16,11 +16,16 @@ type BagState = {
 const clampQty = (qty: number) =>
   Math.max(1, Math.min(MAX_QTY, Math.round(qty)));
 
-const isValidItem = (item: BagItem) => {
-  const product = getProduct(item.slug);
+// Saved bags come from the visitor's browser, so check every field.
+const isValidItem = (item: unknown): item is BagItem => {
+  if (typeof item !== "object" || item === null) return false;
+  const { slug, size, qty } = item as Partial<BagItem>;
+  const product = typeof slug === "string" ? getProduct(slug) : undefined;
   return (
-    Boolean(product?.sizes.some((size) => size.id === item.size)) &&
-    item.qty >= 1
+    Boolean(product?.sizes.some((s) => s.id === size)) &&
+    typeof qty === "number" &&
+    Number.isInteger(qty) &&
+    qty >= 1
   );
 };
 
@@ -73,7 +78,9 @@ export const useBag = create<BagState>()(
         return {
           ...current,
           items: Array.isArray(items)
-            ? (items as BagItem[]).filter(isValidItem)
+            ? items
+                .filter(isValidItem)
+                .map((item) => ({ ...item, qty: clampQty(item.qty) }))
             : [],
         };
       },

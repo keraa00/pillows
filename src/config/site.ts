@@ -1,20 +1,15 @@
-// Brand details and contact information live here, and only here.
+// Brand details live here, and only here.
 export const site = {
   name: "Kerim Pillows",
+  /** Production address, used for canonical URLs. index.html repeats it for link previews. */
+  url: "https://kerim-pillows-e-commerce.netlify.app",
   tagline: "Hotel-quality pillows, matched to how you sleep",
   description:
     "Hotel-quality pillows, matched to how you sleep. Free returns and exchanges, and a 30-night sleep better guarantee.",
-  // Contact details show in the footer, mobile menu and Help page only once
-  // they're set, e.g. phone: "+1 555 0100", email: "hello@example.com".
-  phone: null as string | null,
-  email: null as string | null,
   promo: {
     long: "Buy 2 of the same pillow, save 5%. Buy 4, save 10%.",
     short: "Buy 2, save 5%. Buy 4, save 10%.",
   },
-  // Both claims came over from the old site. Set to null to hide them.
-  ownership: "Veteran-owned business" as string | null,
-  reviewCount: "20,000 five-star reviews" as string | null,
 };
 
 export const nav = [

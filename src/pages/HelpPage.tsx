@@ -3,11 +3,10 @@ import { Link } from "react-router";
 import Accordion from "../components/ui/Accordion";
 import { ButtonLink } from "../components/ui/Button";
 import Container from "../components/ui/Container";
-import { site } from "../config/site";
 import { usePageMeta } from "../hooks/usePageMeta";
 
 const sections = [
-  { id: "contact", label: "Talk to a bedding expert" },
+  { id: "concierge", label: "Not sure which pillow?" },
   { id: "shipping", label: "Shipping" },
   { id: "returns", label: "Returns and exchanges" },
   { id: "guarantee", label: "Sleep better guarantee" },
@@ -68,30 +67,19 @@ function Section({
   );
 }
 
-function ContactDetail({ value, href }: { value: string; href: string }) {
-  return (
-    <a
-      href={href}
-      className="font-medium text-navy underline underline-offset-4"
-    >
-      {value}
-    </a>
-  );
-}
-
 export default function HelpPage() {
   usePageMeta({
     title: "Help",
     description:
-      "Contact a bedding expert, and read about shipping, returns, exchanges and the sleep better guarantee.",
+      "Shipping, returns and exchanges, the sleep better guarantee, and answers to common questions about our pillows.",
   });
 
   return (
     <Container className="pt-10 pb-20 lg:pt-16 lg:pb-28">
       <h1 className="text-display">Help</h1>
       <p className="mt-6 max-w-prose text-lead text-slate">
-        Questions about a pillow, an order or a return. If you can’t find the
-        answer here, ask us.
+        Shipping, returns and exchanges, the sleep better guarantee, and answers
+        to the questions we hear most.
       </p>
 
       <div className="mt-14 grid gap-14 lg:grid-cols-[240px_1fr] lg:gap-20">
@@ -114,39 +102,13 @@ export default function HelpPage() {
         </nav>
 
         <div className="space-y-20">
-          <Section id="contact" title="Talk to a bedding expert">
+          <Section id="concierge" title="Not sure which pillow?">
             <p>
-              Tell us how you sleep, what you’ve tried and what kept you up, and
-              we’ll recommend a pillow.
+              The pillow concierge asks how you sleep, whether you run warm or
+              cool, and if you’d like real down. Then it picks a pillow for you.
             </p>
-            {(site.phone || site.email) && (
-              <p>
-                {site.phone && (
-                  <>
-                    Call{" "}
-                    <ContactDetail
-                      value={site.phone}
-                      href={`tel:${site.phone}`}
-                    />
-                  </>
-                )}
-                {site.phone && site.email && " or write to "}
-                {!site.phone && "Write to "}
-                {site.email && (
-                  <ContactDetail
-                    value={site.email}
-                    href={`mailto:${site.email}`}
-                  />
-                )}
-                .
-              </p>
-            )}
             <div className="pt-2">
-              <ButtonLink to="/finder">
-                {site.phone || site.email
-                  ? "Or ask the pillow concierge"
-                  : "Ask the pillow concierge"}
-              </ButtonLink>
+              <ButtonLink to="/finder">Ask the pillow concierge</ButtonLink>
             </div>
           </Section>
 
@@ -164,7 +126,7 @@ export default function HelpPage() {
           <Section id="guarantee" title="Sleep better guarantee">
             <p>
               Sleep on your pillow for 30 nights. If it isn’t helping you sleep
-              better, tell us and we’ll find you one that does.
+              better, exchange it for one that does.
             </p>
           </Section>
 

@@ -81,4 +81,27 @@ describe("bag store", () => {
       { slug: "classic-firm-down", size: "king", qty: 2 },
     ]);
   });
+
+  it("ignores malformed saved items and caps saved quantities", async () => {
+    memory.set(
+      "kerim-bag",
+      JSON.stringify({
+        state: {
+          items: [
+            null,
+            "classic-firm-down",
+            { slug: "classic-firm-down", size: "standard", qty: "3" },
+            { slug: "classic-firm-down", size: "queen", qty: 1.5 },
+            { slug: "soft-support-hotel", size: "giant", qty: 1 },
+            { slug: "classic-soft-down", size: "king", qty: 99 },
+          ],
+        },
+        version: 1,
+      }),
+    );
+    await useBag.persist.rehydrate();
+    expect(useBag.getState().items).toEqual([
+      { slug: "classic-soft-down", size: "king", qty: MAX_QTY },
+    ]);
+  });
 });

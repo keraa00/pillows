@@ -1,16 +1,10 @@
-import {
-  MoonIcon,
-  ReturnIcon,
-  TagIcon,
-  TruckIcon,
-} from "../../components/icons";
+import { MoonIcon, ReturnIcon, TruckIcon } from "../../components/icons";
 import Container from "../../components/ui/Container";
 
 const promises = [
   { icon: MoonIcon, label: "30-night sleep better guarantee" },
   { icon: TruckIcon, label: "Fast delivery" },
   { icon: ReturnIcon, label: "Free returns and exchanges" },
-  { icon: TagIcon, label: "Low price guarantee" },
 ];
 
 export default function Promises() {
@@ -20,7 +14,7 @@ export default function Promises() {
       className="border-y border-line bg-stone"
     >
       <Container>
-        <ul className="grid grid-cols-1 gap-x-8 gap-y-4 py-8 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid grid-cols-1 gap-x-8 gap-y-4 py-8 sm:grid-cols-3">
           {promises.map(({ icon: Icon, label }) => (
             <li
               key={label}

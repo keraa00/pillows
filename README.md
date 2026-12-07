@@ -20,9 +20,8 @@ Requires Node 22.12 or newer.
 
 ## Before launch
 
-- **Contact details:** `phone` and `email` in `src/config/site.ts` are empty, so they're hidden everywhere. Fill them in and they appear in the footer, the mobile menu and on the Help page. The same file holds the promo copy, the "Veteran-owned business" line and the "20,000 five-star reviews" claim (set either to `null` to hide it).
 - **Prices:** Standard prices come from the brief; the Queen and King differences in `src/data/products.ts` are placeholders.
-- **Photos:** every raster image is declared once in `src/assets/images.ts`. Replace a source file in `src/assets/img/` and the build regenerates AVIF and WebP at the right widths. Two products currently share a photo.
+- **Photos:** every raster image is declared once in `src/assets/images.ts`. Replace a source file in `src/assets/img/` and the build regenerates AVIF and WebP at the right widths. Two products currently share a photo. Make sure you hold a licence for each photo, including the Adobe Stock one.
 - **Copy:** product details, care notes, the About story and Help answers are written to sound plausible, not checked facts. Review them.
 
 ## How it's put together
@@ -51,12 +50,10 @@ src/
 
 ## Deploying
 
-The site is hosted on Vercel, and every push to `main` deploys it. `vercel.json` sets everything, so the dashboard needs no build settings:
+The site is hosted on Netlify at <https://kerim-pillows-e-commerce.netlify.app/>, and every push to `main` deploys it.
 
-- Build with `npm run build` and publish the `build/` folder.
-- Send every path that isn't a file to `index.html`, so deep links like `/shop/side` load.
-- Cache hashed files in `/assets/` for a year.
+- `netlify.toml` sets the build: `npm run build`, publish `build/`, Node 22.
+- `public/_redirects` sends every path to `index.html`, so deep links like `/shop/side` load.
+- `public/_headers` caches hashed files in `/assets/` for a year and adds basic security headers.
 
-Vercel picks the Node version from `engines` in `package.json` (22.12 or newer).
-
-The link-preview tags in `index.html` (`og:url`, `og:image`) need the full site address. The build fills it in from Vercel's `VERCEL_PROJECT_PRODUCTION_URL`, so a custom domain is used automatically once you add one.
+The site address appears in two places: `url` in `src/config/site.ts` (canonical links) and the `og:url` and `og:image` tags in `index.html` (link previews). Update both if the domain changes.

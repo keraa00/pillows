@@ -59,11 +59,6 @@ export default function AboutPage() {
             sleeping, and a concierge that asks three questions instead of
             handing you a wall of filters.
           </p>
-          {site.ownership && (
-            <p>
-              {site.name} is a {site.ownership.toLowerCase()}.
-            </p>
-          )}
         </div>
         <section aria-labelledby="values-title">
           <h2 id="values-title" className="text-h2">

@@ -207,7 +207,7 @@ export const products: Product[] = [
     loft: 78,
     fill: "Down",
     bestFor: ["back", "side", "stomach"],
-    tag: { label: "5% off", tone: "navy" },
+    tag: { label: "Save $12", tone: "navy" },
     tile: "sand",
     images: [
       {
@@ -218,7 +218,7 @@ export const products: Product[] = [
       lifestyle.morning,
     ],
     description:
-      "One soft and one firm down pillow, so you can switch with your position or share the bed with someone who sleeps differently. Priced 5% below buying the two separately.",
+      "One soft and one firm down pillow, so you can switch with your position or share the bed with someone who sleeps differently. Saves $12 on buying the two separately.",
     details: [
       "Two pillows: one soft, one firm",
       "100% down fill",

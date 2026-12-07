@@ -6,6 +6,7 @@ export default function NotFoundPage() {
   usePageMeta({
     title: "Page not found",
     description: "This page doesn’t exist.",
+    noindex: true,
   });
   return (
     <Container className="py-20 lg:py-32">

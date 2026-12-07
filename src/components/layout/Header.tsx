@@ -4,7 +4,7 @@ import { useHeaderCollapsed } from "../../hooks/useHeaderCollapsed";
 import { cn } from "../../lib/cn";
 import { useUI } from "../../store/ui";
 import BagButton from "../bag/BagButton";
-import { MenuIcon, SearchIcon, StarIcon, UserIcon } from "../icons";
+import { MenuIcon, SearchIcon, UserIcon } from "../icons";
 import { IconButton } from "../ui/Button";
 import Container from "../ui/Container";
 import Wordmark from "../ui/Wordmark";
@@ -29,17 +29,11 @@ export default function Header() {
         )}
       >
         <div className="surface-navy">
-          <Container className="flex h-10 items-center justify-center text-sm sm:justify-between">
+          <Container className="flex h-10 items-center justify-center text-sm">
             <p>
               <span className="sm:hidden">{site.promo.short}</span>
               <span className="hidden sm:inline">{site.promo.long}</span>
             </p>
-            {site.ownership && (
-              <p className="hidden items-center gap-2 sm:flex">
-                <StarIcon width={14} height={14} className="text-brass" />
-                {site.ownership}
-              </p>
-            )}
           </Container>
         </div>
 

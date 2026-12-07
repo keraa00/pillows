@@ -18,7 +18,6 @@ const columns = [
   {
     title: "Help",
     links: [
-      { label: "Contact us", to: "/help#contact" },
       { label: "Shipping", to: "/help#shipping" },
       { label: "Returns and exchanges", to: "/help#returns" },
       { label: "Sleep better guarantee", to: "/help#guarantee" },
@@ -34,14 +33,6 @@ const columns = [
     ],
   },
 ];
-
-function Contact({ value, href }: { value: string; href: string }) {
-  return (
-    <a href={href} className="underline underline-offset-4 hover:text-linen">
-      {value}
-    </a>
-  );
-}
 
 export default function Footer() {
   return (
@@ -92,16 +83,6 @@ export default function Footer() {
       <div className="border-t border-linen/15">
         <Container className="flex flex-col gap-4 py-8 text-base text-linen/75 md:flex-row md:items-center md:justify-between">
           <Wordmark tone="linen" />
-          {(site.phone || site.email) && (
-            <p className="flex flex-col gap-1 sm:flex-row sm:gap-6">
-              {site.phone && (
-                <Contact value={site.phone} href={`tel:${site.phone}`} />
-              )}
-              {site.email && (
-                <Contact value={site.email} href={`mailto:${site.email}`} />
-              )}
-            </p>
-          )}
           <p>
             © {new Date().getFullYear()} {site.name}. A demo store: no real
             orders are taken.

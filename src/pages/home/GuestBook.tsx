@@ -1,6 +1,5 @@
 import { StarIcon } from "../../components/icons";
 import Container from "../../components/ui/Container";
-import { site } from "../../config/site";
 import { reviews } from "../../data/reviews";
 
 /** Reviews: a swipeable row on small screens, three columns on large ones. */
@@ -14,11 +13,9 @@ export default function GuestBook() {
         <h2 id="guest-book-title" className="text-h2">
           Guest book
         </h2>
-        {site.reviewCount && (
-          <p className="mt-4 max-w-prose text-lead text-slate">
-            Over {site.reviewCount}. Don’t take our word for it; take theirs.
-          </p>
-        )}
+        <p className="mt-4 max-w-prose text-lead text-slate">
+          Don’t take our word for it; take theirs.
+        </p>
         {/* Focusable so keyboard users can scroll the row on small screens. */}
         <div
           role="region"

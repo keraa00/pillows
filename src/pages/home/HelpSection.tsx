@@ -5,9 +5,9 @@ import Container from "../../components/ui/Container";
 const items = [
   {
     icon: ChatIcon,
-    title: "Talk to a bedding expert",
-    body: "Tell us how you sleep, what you’ve tried and what kept you up. We’ll recommend a pillow.",
-    link: { label: "Get in touch", to: "/help#contact" },
+    title: "Ask the pillow concierge",
+    body: "Three questions about how you sleep, and it picks the pillow for you.",
+    link: { label: "Find my pillow", to: "/finder" },
   },
   {
     icon: ShieldIcon,
